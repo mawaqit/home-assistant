@@ -239,13 +239,16 @@ def parse_iqama_time(prayer_time: str, iqama_value: str) -> str | None:
         return None
 
     if iqama_value.startswith("+"):
+        if not iqama_value[1:].isdigit():
+            _LOGGER.error("Unrecognised iqama format: %s", iqama_value)
+            return None
         # The coordinator already warns about invalid prayer times.
         if parse_time(prayer_time) is None:
             return None
         return add_minutes_to_time(prayer_time, iqama_value)
 
     # If it's not an offset, it should be an absolute time in HH:MM format
-    if _TIME_ABSOLUTE_RE.match(iqama_value):
+    if _TIME_ABSOLUTE_RE.match(iqama_value) and parse_time(iqama_value) is not None:
         return iqama_value
 
     _LOGGER.error("Unrecognised iqama format: %s", iqama_value)

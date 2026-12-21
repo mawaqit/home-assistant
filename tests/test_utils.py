@@ -679,7 +679,7 @@ def test_parse_iqama_time_valid(prayer_time, iqama_time, expected) -> None:
 
 @pytest.mark.parametrize(
     "iqama_time",
-    ["", "invalid", "5:30", "05:3"],
+    ["", "invalid", "5:30", "05:3", "+", "+abc", "25:99"],
 )
 def test_parse_iqama_time_returns_none(iqama_time) -> None:
     """Test parse_iqama_time with invalid / empty formats returns None."""
